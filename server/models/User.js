@@ -1,0 +1,4 @@
+import mongoose from "mongoose"; import bcrypt from "bcryptjs";
+const schema = new mongoose.Schema({ name: { type: String, required: true, trim: true, maxlength: 80 }, email: { type: String, required: true, unique: true, lowercase: true, trim: true }, password: { type: String, required: true, minlength: 8 }, role: { type: String, enum: ["user","admin","technician"], default: "user" }, phone: { type: String, trim: true, default: "" }, specialization: { type: String, trim: true, default: "General Maintenance" }, isActive: { type: Boolean, default: true, index: true }, averageRating: { type: Number, default: 0, min: 0, max: 5 }, ratingCount: { type: Number, default: 0, min: 0 } }, { timestamps: true });
+schema.pre("save", async function () { if (this.isModified("password")) this.password = await bcrypt.hash(this.password, 10); });
+export default mongoose.model("User", schema);

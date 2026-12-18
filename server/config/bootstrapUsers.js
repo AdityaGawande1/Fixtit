@@ -1,0 +1,5 @@
+import User from "../models/User.js";
+const bootstrapUsers = async () => {
+ const accounts=[{name:process.env.ADMIN_NAME,email:process.env.ADMIN_EMAIL,password:process.env.ADMIN_PASSWORD,role:"admin"},{name:process.env.TECHNICIAN_NAME,email:process.env.TECHNICIAN_EMAIL,password:process.env.TECHNICIAN_PASSWORD,role:"technician"}];
+ for(const a of accounts){if(!a.name||!a.email||!a.password)throw new Error(`Missing ${a.role} account configuration in .env`);if(a.password.length<8)throw new Error(`${a.role} bootstrap password must be at least 8 characters.`);const email=a.email.trim().toLowerCase();const u=await User.findOne({email});if(u){let changed=false;if(u.role!==a.role){u.role=a.role;changed=true;}if(u.name!==a.name){u.name=a.name;changed=true;}if(changed)await u.save();console.log(`${a.role} account verified: ${email}`);}else{await User.create({name:a.name,email,password:a.password,role:a.role});console.log(`${a.role} account created: ${email}`);}}
+}; export default bootstrapUsers;

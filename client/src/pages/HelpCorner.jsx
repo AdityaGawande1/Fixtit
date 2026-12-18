@@ -1,0 +1,9 @@
+import { useState } from "react";
+import API from "../services/api";
+import "../styles/operations.css";
+export default function HelpCorner({ compact = false }) {
+  const [messages, setMessages] = useState([{ from: "bot", text: "Hi, I'm FixIt Help. I can guide you through basic troubleshooting or look up your request status. What can I help with?" }]);
+  const [input, setInput] = useState(""); const [busy, setBusy] = useState(false);
+  const send = async e => { e.preventDefault(); const message = input.trim(); if (!message || busy) return; setMessages(m => [...m, { from: "user", text: message }]); setInput(""); setBusy(true); try { const r = await API.post("/ai/help", { message }); setMessages(m => [...m, { from: "bot", text: r.data.reply }]); } catch { setMessages(m => [...m, { from: "bot", text: "I couldn't reach the help service just now. Please try again or contact the operations team." }]); } finally { setBusy(false); } };
+  return <section className={`ops-help ${compact ? "ops-help-compact" : ""}`}><div className="ops-help-head"><div className="ops-help-avatar">✦</div><div><b>FixIt Help</b><small>Guided support · Request tracking</small></div><span>● Ready</span></div><div className="ops-chat-messages">{messages.map((m, i) => <div key={i} className={`ops-chat-message ${m.from}`}>{m.text}</div>)}{busy && <div className="ops-chat-message bot">Checking that for you…</div>}</div><form className="ops-chat-form" onSubmit={send}><input value={input} onChange={e => setInput(e.target.value)} placeholder="Ask about a problem or ticket ID…" maxLength={1200}/><button disabled={busy || !input.trim()}>Send ↗</button></form><small className="ops-chat-safety">For sparks, gas smells, flooding near electricity or other immediate danger, move away and contact onsite emergency support. Do not attempt hazardous repairs.</small></section>;
+}
