@@ -838,15 +838,6 @@ The following are areas for further verification and improvement, not confirmed 
 
  
 
-## License
-
- 
-
-No license has been specified yet. If you intend others to reuse, modify or distribute this project, add an appropriate `LICENSE` file and update this section.
-
- 
-
----
 
  
 
