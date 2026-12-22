@@ -64,12 +64,11 @@ FixIt brings maintenance reporting and repair coordination into one application.
 
  
 
-Maintenance issues are often reported through calls, messages or informal conversations. This can make it difficult to track whether a request was received, who is responsible for it and when it was resolved.
+Maintenance issues are often reported through calls, messages or informal conversations. This can make it difficult to track whether a request was received, who is responsible for it and when it was resolved, all tracking in one place and managing the clients services will be more easy and it will improve the customer satisfraction.
 
  
 
-FixIt provides a central workflow to:
-
+FixIt provides a central work
 - Record maintenance requests with relevant details.
 
 - Give users visibility into complaint progress.
